@@ -1,0 +1,26 @@
+# Binaries & build artifacts
+/ionmux
+/bin/
+/dist/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Local database & state
+*.db
+*.db-wal
+*.db-shm
+.ionmux/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

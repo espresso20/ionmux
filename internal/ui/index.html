@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ionmux // Swarm Mission Control</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="sw-shell">
+    <header class="sw-topbar">
+      <div class="row-gap-10 wrap">
+        <span class="sw-title">⑂ IONMUX // SWARM MISSION CONTROL</span>
+        <span id="sw-live-pill" class="sw-pill idle">○ STANDBY</span>
+        <span id="sw-brake-pill" class="sw-pill live" title="AIMD concurrency brake status">NOMINAL</span>
+        <span id="sw-gpu-line" class="mono-muted-sm">--</span>
+        <span id="sw-err-banner" class="sw-err-banner"></span>
+      </div>
+      <div class="sw-controls">
+        <label class="sw-chk-label" title="Enable hardware-bounded AIMD concurrency guard">
+          <input type="checkbox" id="sw-guard-chk" checked /> Guard
+        </label>
+        <label title="Max concurrent GPU requests (Auto uses machine RAM/VRAM math)">Cap:
+          <select id="sw-cap-sel" class="btn-sm sw-select">
+            <option value="0">Auto</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option>
+          </select>
+        </label>
+        <label title="Memory-pressure concurrency brake: caps concurrent GPU requests to 1 when host RAM/VRAM hits this ceiling">Brake:
+          <select id="sw-ram-sel" class="btn-sm sw-select">
+            <option value="75">75%</option><option value="80">80%</option><option value="85" selected>85%</option><option value="90">90%</option><option value="95">95%</option>
+          </select>
+        </label>
+        <button type="button" class="btn-fire" id="sw-fire-4">⚡ 4x Swarm</button>
+        <button type="button" class="btn-stress" id="sw-fire-8">🔥 8x Stress</button>
+        <button type="button" class="btn-kill" id="sw-kill" title="Emergency stop: cancel all running &amp; queued swarm jobs across all ionmux processes">🛑 Kill Swarm</button>
+      </div>
+    </header>
+
+    <section class="sw-canvas-wrap">
+      <canvas id="sw-canvas"></canvas>
+      <div class="sw-canvas-overlay">
+        <span>SWARM SOURCES (MCP · BENCH · TUI · DASH)</span>
+        <span>KV-AFFINITY + AIMD CONTROL PLANE</span>
+        <span>LOCAL &amp; LAN GPU SILICON</span>
+      </div>
+    </section>
+
+    <section class="sw-kpis">
+      <div class="sw-card sw-card-center">
+        <div class="sw-card-head sw-full-width"><span>SILICON MEMORY</span><span id="sw-mem-txt" class="text-local">--</span></div>
+        <canvas id="sw-arc-canvas" class="sw-arc-canvas"></canvas>
+      </div>
+      <div class="sw-card">
+        <div class="sw-card-head"><span>LIVE SWARM WAVE (ACTIVE + QUEUED)</span><span id="sw-slots-txt" class="text-orch">AIMD 1/1</span></div>
+        <canvas id="sw-wave-canvas" class="sw-chart"></canvas>
+      </div>
+      <div class="sw-card">
+        <div class="sw-card-head"><span>TTFT LATENCY WATERFALL (KV-HOT vs COLD)</span><span id="sw-ttft-kpi" class="text-local">--</span></div>
+        <canvas id="sw-ttft-canvas" class="sw-chart"></canvas>
+      </div>
+    </section>
+
+    <section class="sw-bottom">
+      <div class="sw-card min-h-0">
+        <div class="sw-card-head"><span>ACTIVE SWARM LANES (CROSS-PROCESS SQLITE WAL)</span><span id="sw-totals-kpi" class="text-warn">--</span></div>
+        <div id="sw-jobs" class="sw-jobs-list"></div>
+      </div>
+      <div class="sw-card min-h-0">
+        <div class="sw-card-head"><span>LIVE DELEGATION STREAM (~/.ionmux/events.log)</span><span id="sw-cache-kpi" class="text-local">--</span></div>
+        <div id="sw-events" class="sw-events-list"></div>
+      </div>
+    </section>
+  </div>
+  <script src="/swarm.js"></script>
+</body>
+</html>

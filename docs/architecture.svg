@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="ionmux System Architecture: Single ~12 MB Go Binary connecting Cloud Orchestrators, Terminal UI, Swarm Monitor, SQLite WAL, and Local/LAN GPUs">
+  <defs>
+    <pattern id="archGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#162033" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b12"/>
+      <stop offset="100%" stop-color="#0c1322"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="540" rx="14" fill="url(#archBg)"/>
+  <rect width="1200" height="540" rx="14" fill="url(#archGrid)" opacity="0.85"/>
+  <rect x="1" y="1" width="1198" height="538" rx="14" fill="none" stroke="#1e2b42" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="36" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4">IONMUX // ARCHITECTURE</text>
+  <text x="1164" y="36" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">SINGLE ~12 MB ZERO-CGO GO BINARY · MACOS · LINUX · WINDOWS</text>
+  <line x1="36" y1="50" x2="1164" y2="50" stroke="#1e2b42" stroke-width="1"/>
+
+  <!-- Column Headers -->
+  <text x="175" y="78" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">1. SURFACES &amp; CLOUD ORCHESTRATORS</text>
+  <text x="600" y="78" text-anchor="middle" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">2. IONMUX CONTROL PLANE (GO)</text>
+  <text x="1025" y="78" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">3. LOCAL &amp; LAN GPU ENGINES ($0)</text>
+
+  <!-- ==================== LEFT COLUMN: SURFACES & CLOUD ==================== -->
+  <rect x="36" y="96" width="278" height="92" rx="10" fill="#0f182a" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="54" y="122" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">IDE &amp; CLI MCP Clients</text>
+  <text x="54" y="143" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">Antigravity · Claude Code · Cursor</text>
+  <text x="54" y="160" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">Gemini CLI · Claude Desktop</text>
+  <text x="54" y="178" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">stdio JSON-RPC 2.0 (ionmux mcp)</text>
+
+  <rect x="36" y="206" width="278" height="92" rx="10" fill="#0f182a" stroke="#6366f1" stroke-width="1.3"/>
+  <text x="54" y="232" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">Interactive Surfaces</text>
+  <text x="54" y="253" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">Terminal UI (Bubble Tea + Fan-Out)</text>
+  <text x="54" y="270" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">Optional Loopback Swarm Monitor (:7777)</text>
+  <text x="54" y="288" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">ionmux · ionmux dash [--web]</text>
+
+  <rect x="36" y="316" width="278" height="92" rx="10" fill="#0f182a" stroke="#475569" stroke-width="1.2"/>
+  <text x="54" y="342" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">Cloud Orchestrator Lanes</text>
+  <text x="54" y="363" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">Official CLI Bridge (agy, claude, codex, gemini)</text>
+  <text x="54" y="380" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">REST SSE (Gemini, Anthropic, OpenAI)</text>
+  <text x="54" y="398" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">HITL takeover to local on block/limit</text>
+
+  <!-- ==================== CENTER COLUMN: CONTROL PLANE ==================== -->
+  <rect x="372" y="96" width="456" height="312" rx="12" fill="#121024" stroke="#a855f7" stroke-width="1.6"/>
+  <text x="394" y="124" fill="#d8b4fe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">ORCHESTRATOR &amp; MUX ALGORITHMS (internal/muxalgo)</text>
+
+  <rect x="392" y="140" width="202" height="72" rx="8" fill="#191631" stroke="#c084fc" stroke-width="1"/>
+  <text x="406" y="162" fill="#f3e8ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">KV-Affinity Balancer</text>
+  <text x="406" y="180" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5">Canonical sorted file prefixes</text>
+  <text x="406" y="196" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5">Chains same-file batch tasks</text>
+
+  <rect x="606" y="140" width="202" height="72" rx="8" fill="#191631" stroke="#f59e0b" stroke-width="1"/>
+  <text x="620" y="162" fill="#fef3c7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">AIMD Swarm Governor</text>
+  <text x="620" y="180" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5">Per-pool hardware RAM/VRAM cap</text>
+  <text x="620" y="196" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5">RAM brake + cross-process kill</text>
+
+  <rect x="392" y="224" width="202" height="72" rx="8" fill="#191631" stroke="#34d399" stroke-width="1"/>
+  <text x="406" y="246" fill="#d1fae5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">MicroCache &amp; Pruner</text>
+  <text x="406" y="264" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5">0 ms unchanged-file hash hits</text>
+  <text x="406" y="280" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5">Trim filler, keep code &amp; errors</text>
+
+  <rect x="606" y="224" width="202" height="72" rx="8" fill="#191631" stroke="#38bdf8" stroke-width="1"/>
+  <text x="620" y="246" fill="#e0f2fe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">EWMA Adaptive Router</text>
+  <text x="620" y="264" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5">Live TTFT &amp; tok/s telemetry</text>
+  <text x="620" y="280" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5">Queue delay + UCB1 pool routing</text>
+
+  <!-- Security / Scoped AGENT.md strip inside control plane -->
+  <rect x="392" y="310" width="416" height="80" rx="8" fill="#0d1526" stroke="#334155" stroke-width="1"/>
+  <text x="408" y="334" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">PREFIX-STABLE PROMPTING &amp; FILE GUARD</text>
+  <text x="408" y="354" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11">Local chat caches static AGENT.md; MCP workers freeze Zone 1 files &amp; tail Zone 2.</text>
+  <text x="408" y="372" fill="#94a3b8" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11">MCP file_paths guard blocks secrets, symlinks (os.OpenRoot) &amp; allowed_roots.</text>
+
+  <!-- ==================== RIGHT COLUMN: LOCAL / LAN GPUS ==================== -->
+  <rect x="886" y="96" width="278" height="92" rx="10" fill="#091d19" stroke="#10b981" stroke-width="1.4"/>
+  <text x="904" y="122" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">Apple Silicon (MLX)</text>
+  <text x="904" y="143" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">mlx_lm.server (:8080 / :8081)</text>
+  <text x="904" y="160" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">7B + 0.5B speculative decoding</text>
+  <text x="904" y="178" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">compact (16GB) · workstation (24GB+)</text>
+
+  <rect x="886" y="206" width="278" height="92" rx="10" fill="#091d19" stroke="#10b981" stroke-width="1.4"/>
+  <text x="904" y="232" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">NVIDIA CUDA &amp; AMD ROCm</text>
+  <text x="904" y="253" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">vLLM (:8000) · SGLang (:30000)</text>
+  <text x="904" y="270" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">Ollama (:11434) · llama-server · LMS</text>
+  <text x="904" y="288" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Auto-adopts /v1/models · up to 8x</text>
+
+  <rect x="886" y="316" width="278" height="92" rx="10" fill="#091d19" stroke="#14b8a6" stroke-width="1.3"/>
+  <text x="904" y="342" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">Multi-GPU &amp; LAN Pools</text>
+  <text x="904" y="363" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">Combine laptop + LAN / Tailscale boxes</text>
+  <text x="904" y="380" fill="#cbd5e1" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11.5">Independent per-pool AIMD governors</text>
+  <text x="904" y="398" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">config.json -&gt; local_workers[]</text>
+
+  <!-- ==================== BOTTOM STRIP: SHARED LOCAL STATE ==================== -->
+  <rect x="36" y="438" width="1128" height="74" rx="10" fill="#0e1624" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="58" y="465" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">SHARED LOCAL STATE (~/.ionmux/, 0700 / 0600)</text>
+  <text x="58" y="489" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">ionmux.db (SQLite WAL + threads + handoffs + active_jobs + swarm_cancel_gen) · AGENT.md · config.json + OS Keychain · events.log</text>
+
+  <!-- ==================== ARROWS ==================== -->
+  <path d="M 314 142 L 368 175" fill="none" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <path d="M 314 252 L 368 252" fill="none" stroke="#c084fc" stroke-width="2" marker-end="url(#arrPurp)"/>
+  <path d="M 314 362 L 368 330" fill="none" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <path d="M 828 175 L 882 142" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <path d="M 828 252 L 882 252" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <path d="M 828 330 L 882 362" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <path d="M 600 408 L 600 434" fill="none" stroke="#c084fc" stroke-width="2" marker-end="url(#arrPurp)"/>
+</svg>
